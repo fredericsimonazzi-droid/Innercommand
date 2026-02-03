@@ -1216,19 +1216,46 @@
             
             // Collect form data
             const formData = new FormData(this);
-            const data = {};
-            formData.forEach((value, key) => {
-                data[key] = value;
-            });
             
-            // In a real application, you would send this to a server
-            console.log('Application submitted:', data);
+            // Build email body
+            let emailBody = "NOUVELLE CANDIDATURE INNER COMMAND\n\n";
+            emailBody += "=".repeat(50) + "\n\n";
+            emailBody += `Prénom/Initiales: ${formData.get('name')}\n`;
+            emailBody += `Email: ${formData.get('email')}\n`;
+            emailBody += `Fonction: ${formData.get('function')}\n`;
+            emailBody += `Personnes sous responsabilité: ${formData.get('team')}\n`;
+            emailBody += `Niveau de pression: ${formData.get('pressure')}/10\n`;
+            emailBody += `Engagement 12 semaines: ${formData.get('commitment')}\n\n`;
+            emailBody += `DÉFIS ACTUELS:\n${formData.get('challenges')}\n\n`;
+            emailBody += `ATTENTES DU PROGRAMME:\n${formData.get('motivation')}\n\n`;
+            
+            if (formData.get('icer-i') || formData.get('icer-c') || formData.get('icer-e') || formData.get('icer-r')) {
+                emailBody += `AUTO-ÉVALUATION ICER:\n`;
+                emailBody += `- Intérieur Stable: ${formData.get('icer-i') || 'N/A'}/10\n`;
+                emailBody += `- Clarté: ${formData.get('icer-c') || 'N/A'}/10\n`;
+                emailBody += `- Exécution: ${formData.get('icer-e') || 'N/A'}/10\n`;
+                emailBody += `- Rayonnement: ${formData.get('icer-r') || 'N/A'}/10\n`;
+            }
+            
+            // Email configuration
+            const emailTo = 'frederic.simonazzi@yahoo.fr';
+            const emailSubject = `Candidature INNER COMMAND - ${formData.get('name')}`;
+            
+            // Create mailto link
+            const mailtoLink = `mailto:${emailTo}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+            
+            // Open email client
+            window.location.href = mailtoLink;
             
             // Show confirmation
-            alert('Votre candidature a été soumise avec succès. Vous recevrez une réponse sous 48 à 72 heures si votre profil est retenu.');
+            setTimeout(() => {
+                alert('Votre client email va s\'ouvrir pour envoyer votre candidature. Si cela ne fonctionne pas automatiquement, veuillez envoyer un email à ' + emailTo);
+            }, 500);
             
-            // Reset form
-            this.reset();
+            // Reset form after a delay
+            setTimeout(() => {
+                this.reset();
+            }, 2000);
         });
     </script>
 </body>
