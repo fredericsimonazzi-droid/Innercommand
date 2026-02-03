@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INNER COMMAND — Maîtrise Mentale & Leadership</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-blue: #0A1628;
+            --navy: #1A2332;
+            --slate: #2C3E50;
+            --silver: #BCC6D1;
+            --white: #FFFFFF;
+            --gold: #C9A961;
+            --gold-dark: #A68B4B;
+            --gray-light: #F5F7FA;
+            --transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--deep-blue);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 22, 40, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(201, 169, 97, 0.1);
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            background: rgba(10, 22, 40, 0.98);
+            border-bottom: 1px solid rgba(201, 169, 97, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--silver);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 8rem 3rem 4rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(201, 169, 97, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(26, 35, 50, 0.6) 0%, transparent 50%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 2rem;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.3s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .brain-icon {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: var(--gold);
+            stroke-width: 1.5;
+            filter: drop-shadow(0 0 20px rgba(201, 169, 97, 0.3));
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+            color: var(--white);
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.6s forwards;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: var(--silver);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            letter-spacing: 0.03em;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.9s forwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 1.2s forwards;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gold);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .cta-button:hover {
+            color: var(--deep-blue);
+        }
+
+        .cta-button:hover::before {
+            left: 0;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 8rem 3rem;
+            position: relative;
+        }
+
+        .section-alt {
+            background: var(--navy);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            font-weight: 300;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .section-intro {
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            text-align: center;
+            color: var(--silver);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Problem Section */
+        .symptoms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .symptom-card {
+            padding: 2.5rem;
+            background: rgba(26, 35, 50, 0.5);
+            border: 1px solid rgba(201, 169, 97, 0.15);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .symptom-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 0;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+
+        .symptom-card:hover {
+            border-color: rgba(201, 169, 97, 0.4);
+            transform: translateY(-5px);
+        }
+
+        .symptom-card:hover::before {
+            height: 100%;
+        }
+
+        .symptom-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .symptom-card p {
+            color: var(--silver);
+            font-size: 0.95rem;
+        }
+
+        /* Why Section */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .why-item {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .why-icon {
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            margin-top: 8px;
+            flex-shrink: 0;
+        }
+
+        .why-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--white);
+        }
+
+        .why-content p {
+            color: var(--silver);
+            font-size: 0.95rem;
+        }
+
+        /* ICER Method */
+        .icer-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            margin-top: 5rem;
+        }
+
+        .icer-pillar {
+            padding: 3rem;
+            background: linear-gradient(135deg, rgba(26, 35, 50, 0.8) 0%, rgba(10, 22, 40, 0.9) 100%);
+            border: 1px solid rgba(201, 169, 97, 0.2);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .icer-pillar::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(201, 169, 97, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .icer-pillar:hover::before {
+            opacity: 1;
+        }
+
+        .icer-pillar:hover {
+            border-color: rgba(201, 169, 97, 0.5);
+            transform: translateY(-10px);
+        }
+
+        .pillar-letter {
+            font-size: 5rem;
+            color: var(--gold);
+            font-weight: 300;
+            line-height: 1;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        .icer-pillar h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+        }
+
+        .icer-pillar p {
+            color: var(--silver);
+            line-height: 1.8;
+        }
+
+        /* Results Section */
+        .results-list {
+            max-width: 800px;
+            margin: 4rem auto 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .result-item {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            padding: 2rem;
+            background: rgba(26, 35, 50, 0.3);
+            border-left: 2px solid var(--gold);
+            transition: var(--transition);
+        }
+
+        .result-item:hover {
+            background: rgba(26, 35, 50, 0.5);
+            padding-left: 2.5rem;
+        }
+
+        .result-number {
+            font-size: 2.5rem;
+            color: var(--gold);
+            font-family: 'Cormorant Garamond', serif;
+            opacity: 0.5;
+            min-width: 60px;
+        }
+
+        .result-text {
+            color: var(--silver);
+            font-size: 1.05rem;
+        }
+
+        /* Eligibility Section */
+        .eligibility-box {
+            max-width: 900px;
+            margin: 4rem auto;
+            padding: 4rem;
+            background: linear-gradient(135deg, rgba(26, 35, 50, 0.6) 0%, rgba(10, 22, 40, 0.8) 100%);
+            border: 1px solid rgba(201, 169, 97, 0.3);
+            position: relative;
+        }
+
+        .eligibility-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .eligibility-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .eligibility-list li {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(201, 169, 97, 0.1);
+            color: var(--silver);
+            font-size: 1.05rem;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .eligibility-list li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+        }
+
+        .eligibility-list li:last-child {
+            border-bottom: none;
+        }
+
+        .exclusivity-note {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: rgba(201, 169, 97, 0.05);
+            border-left: 3px solid var(--gold);
+            color: var(--gold);
+            font-size: 0.95rem;
+            font-style: italic;
+        }
+
+        /* Program Timeline */
+        .timeline {
+            max-width: 900px;
+            margin: 4rem auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(180deg, transparent, var(--gold), transparent);
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding: 2rem;
+            background: rgba(26, 35, 50, 0.4);
+            border: 1px solid rgba(201, 169, 97, 0.2);
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 12px;
+            background: var(--gold);
+            border-radius: 50%;
+            border: 3px solid var(--deep-blue);
+        }
+
+        .timeline-content h3 {
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .timeline-content p {
+            color: var(--silver);
+        }
+
+        /* Form Section */
+        .form-container {
+            max-width: 800px;
+            margin: 4rem auto;
+            padding: 4rem;
+            background: rgba(26, 35, 50, 0.5);
+            border: 1px solid rgba(201, 169, 97, 0.3);
+        }
+
+        .form-intro {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--silver);
+            font-size: 1.05rem;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: var(--gold);
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(10, 22, 40, 0.6);
+            border: 1px solid rgba(201, 169, 97, 0.2);
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(10, 22, 40, 0.8);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 1.2rem;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 0.95rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gold);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .submit-button:hover {
+            color: var(--deep-blue);
+        }
+
+        .submit-button:hover::before {
+            left: 0;
+        }
+
+        .form-note {
+            margin-top: 2rem;
+            text-align: center;
+            color: var(--gold);
+            font-size: 0.85rem;
+            font-style: italic;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-text {
+            color: var(--silver);
+            font-size: 1.1rem;
+            line-height: 1.9;
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 22, 40, 0.95);
+            border-top: 1px solid rgba(201, 169, 97, 0.2);
+            padding: 4rem 3rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--silver);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(201, 169, 97, 0.1);
+            text-align: center;
+            color: var(--silver);
+            font-size: 0.8rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .why-grid,
+            .icer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                flex-direction: column;
+                padding-left: 60px;
+            }
+
+            .timeline-marker {
+                left: 20px;
+            }
+
+            section {
+                padding: 5rem 2rem;
+            }
+
+            .form-container {
+                padding: 2rem;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="nav">
+        <div class="nav-container">
+            <div class="logo">Inner Command</div>
+            <ul class="nav-links">
+                <li><a href="#methode">Méthode</a></li>
+                <li><a href="#programme">Programme</a></li>
+                <li><a href="#eligibilite">Éligibilité</a></li>
+                <li><a href="#candidature">Candidature</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-logo">
+                <svg class="brain-icon" viewBox="0 0 100 100">
+                    <path d="M30,50 Q30,30 50,30 Q70,30 70,50 M70,50 Q70,70 50,70 Q30,70 30,50" />
+                    <circle cx="40" cy="45" r="3" fill="currentColor"/>
+                    <circle cx="60" cy="45" r="3" fill="currentColor"/>
+                    <path d="M35,50 Q40,45 45,50" stroke-linecap="round"/>
+                    <path d="M55,50 Q60,45 65,50" stroke-linecap="round"/>
+                    <path d="M45,60 Q50,55 55,60" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h1>Rester solide quand tout repose sur vous</h1>
+            <p class="subtitle">Programme de maîtrise mentale et leadership pour profils à forte responsabilité</p>
+            <a href="#candidature" class="cta-button">Découvrez si vous êtes éligible</a>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="probleme" class="section-alt">
+        <div class="container">
+            <h2 class="section-title">Ce que vivent les décideurs performants</h2>
+            <p class="section-intro">
+                La performance visible ne révèle pas la charge invisible. Lorsque des centaines de personnes dépendent de vos décisions, lorsque chaque choix peut avoir des conséquences majeures, la pression mentale devient votre compagnon quotidien.
+            </p>
+            <div class="symptoms-grid">
+                <div class="symptom-card fade-in">
+                    <h3>Fatigue mentale persistante</h3>
+                    <p>L'esprit qui ne s'arrête jamais, même en dehors des heures de fonction. Cette charge cognitive constante érode progressivement votre clarté décisionnelle.</p>
+                </div>
+                <div class="symptom-card fade-in">
+                    <h3>Rumination stratégique</h3>
+                    <p>Les scénarios qui tournent en boucle, la difficulté à déconnecter, l'analyse permanente qui empiète sur votre repos et votre présence.</p>
+                </div>
+                <div class="symptom-card fade-in">
+                    <h3>Surcharge décisionnelle</h3>
+                    <p>Des dizaines de décisions quotidiennes, chacune portant son poids de conséquences. La fatigue décisionnelle s'installe insidieusement.</p>
+                </div>
+                <div class="symptom-card fade-in">
+                    <h3>Tensions invisibles</h3>
+                    <p>Le poids du commandement que vous ne pouvez partager avec personne. La solitude du décideur face à des enjeux que peu peuvent comprendre.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Inner Command -->
+    <section id="pourquoi">
+        <div class="container">
+            <h2 class="section-title">Pourquoi INNER COMMAND</h2>
+            <p class="section-intro">
+                INNER COMMAND n'est pas un programme de développement personnel générique. C'est une méthode conçue par et pour des profils exposés aux plus hauts niveaux de responsabilité, forgée dans l'expérience du commandement et de la prise de décision sous pression.
+            </p>
+            <div class="why-grid">
+                <div class="why-item fade-in">
+                    <div class="why-icon"></div>
+                    <div class="why-content">
+                        <h3>Transformation mesurable</h3>
+                        <p>Chaque compétence développée est évaluable et applicable immédiatement. Pas de concepts abstraits, uniquement des outils pragmatiques testés en conditions réelles.</p>
+                    </div>
+                </div>
+                <div class="why-item fade-in">
+                    <div class="why-icon"></div>
+                    <div class="why-content">
+                        <h3>Sélectivité assumée</h3>
+                        <p>Ce programme s'adresse exclusivement à des profils à forte responsabilité. La cohésion du groupe et la pertinence des échanges dépendent de cette sélection rigoureuse.</p>
+                    </div>
+                </div>
+                <div class="why-item fade-in">
+                    <div class="why-icon"></div>
+                    <div class="why-content">
+                        <h3>Confidentialité absolue</h3>
+                        <p>Discrétion totale garantie. Votre participation reste confidentielle. Les échanges se déroulent dans un cadre protégé et respectueux de votre position.</p>
+                    </div>
+                </div>
+                <div class="why-item fade-in">
+                    <div class="why-icon"></div>
+                    <div class="why-content">
+                        <h3>Expertise de commandement</h3>
+                        <p>Conçu par quelqu'un qui a vécu la pression du commandement opérationnel, compris les enjeux de la décision sous contrainte et maîtrisé l'art du leadership dans l'adversité.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ICER Method -->
+    <section id="methode" class="section-alt">
+        <div class="container">
+            <h2 class="section-title">La Méthode ICER</h2>
+            <p class="section-intro">
+                ICER est une architecture mentale en quatre piliers interdépendants, conçue pour développer une maîtrise durable face aux exigences du leadership. Chaque pilier se construit progressivement et s'ancre dans votre réalité opérationnelle.
+            </p>
+            <div class="icer-grid">
+                <div class="icer-pillar fade-in">
+                    <div class="pillar-letter">I</div>
+                    <h3>Intérieur Stable</h3>
+                    <p>Développer une base mentale inébranlable. Maîtriser vos états internes pour rester performant même sous pression maximale. C'est la fondation de tout le reste : sans stabilité intérieure, pas de performance durable.</p>
+                </div>
+                <div class="icer-pillar fade-in">
+                    <div class="pillar-letter">C</div>
+                    <h3>Clarté</h3>
+                    <p>Affûter votre lucidité décisionnelle. Éliminer le bruit mental pour voir les enjeux essentiels. La clarté vous permet de prendre les bonnes décisions rapidement, même dans l'incertitude et la complexité.</p>
+                </div>
+                <div class="icer-pillar fade-in">
+                    <div class="pillar-letter">E</div>
+                    <h3>Exécution</h3>
+                    <p>Transformer vos décisions en actions concrètes et mesurables. Maintenir un cap dans la durée malgré les obstacles. L'exécution disciplinée est ce qui sépare l'intention du résultat.</p>
+                </div>
+                <div class="icer-pillar fade-in">
+                    <div class="pillar-letter">R</div>
+                    <h3>Rayonnement</h3>
+                    <p>Projeter une autorité naturelle et inspirante. Influencer et mobiliser sans forcer. Votre rayonnement amplifie l'impact de vos décisions et renforce votre légitimité auprès de vos équipes et pairs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="resultats">
+        <div class="container">
+            <h2 class="section-title">Résultats Attendus</h2>
+            <p class="section-intro">
+                INNER COMMAND vise une transformation profonde et mesurable de votre capacité à gérer la pression, prendre des décisions et exercer votre leadership avec maîtrise.
+            </p>
+            <div class="results-list">
+                <div class="result-item fade-in">
+                    <div class="result-number">01</div>
+                    <div class="result-text">Gestion durable de la pression sans épuisement mental ni décisions altérées par la fatigue</div>
+                </div>
+                <div class="result-item fade-in">
+                    <div class="result-number">02</div>
+                    <div class="result-text">Clarté décisionnelle renforcée, capacité à isoler l'essentiel dans des environnements complexes</div>
+                </div>
+                <div class="result-item fade-in">
+                    <div class="result-number">03</div>
+                    <div class="result-text">Stabilité émotionnelle face aux tensions et imprévus, résilience accrue</div>
+                </div>
+                <div class="result-item fade-in">
+                    <div class="result-number">04</div>
+                    <div class="result-text">Rayonnement et autorité naturels, influence amplifiée sans effort</div>
+                </div>
+                <div class="result-item fade-in">
+                    <div class="result-number">05</div>
+                    <div class="result-text">Outils concrets immédiatement applicables dans votre contexte professionnel</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eligibility Section -->
+    <section id="eligibilite" class="section-alt">
+        <div class="container">
+            <h2 class="section-title">Éligibilité & Profils</h2>
+            <p class="section-intro">
+                INNER COMMAND s'adresse exclusivement à des décideurs exposés à une pression significative et continue. La sélection garantit la pertinence du programme et la qualité des échanges.
+            </p>
+            <div class="eligibility-box fade-in">
+                <h3 style="font-size: 1.8rem; margin-bottom: 2rem; color: var(--gold);">Profils concernés</h3>
+                <ul class="eligibility-list">
+                    <li>Dirigeants d'entreprise, CEO, membres de comités exécutifs</li>
+                    <li>Cadres supérieurs gérant des équipes importantes ou des budgets conséquents</li>
+                    <li>Responsables de départements stratégiques en environnement à forte contrainte</li>
+                    <li>Décideurs publics exposés à des enjeux majeurs et à une visibilité élevée</li>
+                    <li>Personnalités exerçant des fonctions à haute responsabilité dans les secteurs privé ou public</li>
+                    <li>Tout profil soumis à une pression décisionnelle intense et continue</li>
+                </ul>
+                <div class="exclusivity-note">
+                    « Ce programme repose sur une sélection rigoureuse. Seuls les candidats dont le profil correspond pleinement aux exigences seront contactés pour un entretien de validation. »
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Timeline -->
+    <section id="programme">
+        <div class="container">
+            <h2 class="section-title">Déroulé du Programme</h2>
+            <p class="section-intro">
+                12 semaines intensives structurées autour de la méthode ICER. Chaque séance hebdomadaire combine transmission, exercices pratiques et application immédiate à vos défis réels.
+            </p>
+            <div class="timeline">
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <h3>Semaines 1-3 : Intérieur Stable (I)</h3>
+                        <p>Construction de votre base mentale. Techniques de régulation émotionnelle, gestion du stress et développement de la résilience. Évaluation ICER initiale pour mesurer votre point de départ.</p>
+                    </div>
+                    <div class="timeline-marker"></div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <h3>Semaines 4-6 : Clarté (C)</h3>
+                        <p>Affûtage de votre lucidité décisionnelle. Élimination du bruit mental, priorisation stratégique et développement d'une pensée claire sous pression.</p>
+                    </div>
+                    <div class="timeline-marker"></div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <h3>Semaines 7-9 : Exécution (E)</h3>
+                        <p>Transformation de vos décisions en actions mesurables. Discipline d'exécution, maintien du cap et gestion des obstacles. Application directe à vos projets en cours.</p>
+                    </div>
+                    <div class="timeline-marker"></div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <h3>Semaines 10-12 : Rayonnement (R)</h3>
+                        <p>Développement de votre autorité naturelle et de votre influence. Communication impactante, présence et leadership inspirant. Évaluation ICER finale pour mesurer votre progression.</p>
+                    </div>
+                    <div class="timeline-marker"></div>
+                </div>
+            </div>
+            <p class="section-intro" style="margin-top: 4rem;">
+                Chaque séance dure 90 minutes et combine apports conceptuels, exercices pratiques et débriefing personnalisé. Les outils sont conçus pour être appliqués immédiatement dans votre réalité professionnelle.
+            </p>
+        </div>
+    </section>
+
+    <!-- Application Form -->
+    <section id="candidature" class="section-alt">
+        <div class="container">
+            <h2 class="section-title">Formulaire de Candidature</h2>
+            <div class="form-container">
+                <p class="form-intro">
+                    Ce formulaire permet d'évaluer l'adéquation entre votre profil et les exigences du programme INNER COMMAND. Vos réponses resteront strictement confidentielles.
+                </p>
+                <form id="applicationForm">
+                    <div class="form-group">
+                        <label for="name">Prénom / Initiales *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email professionnel *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="function">Fonction actuelle *</label>
+                        <input type="text" id="function" name="function" placeholder="Ex: Directeur Général, Membre du COMEX..." required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="team">Nombre de personnes sous votre responsabilité (directe ou indirecte) *</label>
+                        <select id="team" name="team" required>
+                            <option value="">Sélectionner...</option>
+                            <option value="0-10">0-10</option>
+                            <option value="10-50">10-50</option>
+                            <option value="50-200">50-200</option>
+                            <option value="200-1000">200-1000</option>
+                            <option value="1000+">1000+</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="challenges">Décrivez vos principaux défis actuels en termes de pression et de gestion mentale *</label>
+                        <textarea id="challenges" name="challenges" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pressure">Sur une échelle de 1 à 10, comment évaluez-vous votre niveau de pression actuel ? *</label>
+                        <select id="pressure" name="pressure" required>
+                            <option value="">Sélectionner...</option>
+                            <option value="1">1 - Très faible</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5 - Modéré</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10 - Extrême</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="motivation">Qu'attendez-vous spécifiquement de ce programme ? *</label>
+                        <textarea id="motivation" name="motivation" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="commitment">Êtes-vous en mesure de vous engager pleinement sur 12 semaines consécutives ? *</label>
+                        <select id="commitment" name="commitment" required>
+                            <option value="">Sélectionner...</option>
+                            <option value="yes">Oui, je peux m'engager pleinement</option>
+                            <option value="probably">Probablement, sous réserve de validation d'agenda</option>
+                            <option value="uncertain">Incertain à ce stade</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="icer-self">Auto-évaluation ICER (1-10 pour chaque pilier)</label>
+                        <input type="text" id="icer-i" name="icer-i" placeholder="Intérieur Stable (1-10)">
+                        <input type="text" id="icer-c" name="icer-c" placeholder="Clarté (1-10)" style="margin-top: 0.5rem;">
+                        <input type="text" id="icer-e" name="icer-e" placeholder="Exécution (1-10)" style="margin-top: 0.5rem;">
+                        <input type="text" id="icer-r" name="icer-r" placeholder="Rayonnement (1-10)" style="margin-top: 0.5rem;">
+                    </div>
+                    
+                    <button type="submit" class="submit-button">Soumettre ma candidature</button>
+                    
+                    <p class="form-note">
+                        Les candidatures sont examinées sous 48 à 72 heures. Seuls les profils sélectionnés seront contactés pour un entretien de validation confidentiel.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Selection Interview -->
+    <section id="entretien">
+        <div class="container">
+            <h2 class="section-title">Entretien de Sélection</h2>
+            <div class="about-content">
+                <p class="about-text">
+                    Si votre candidature est retenue, vous serez invité à un entretien de sélection confidentiel. Cet échange permet de valider l'adéquation entre vos attentes, votre profil et les objectifs du programme.
+                </p>
+                <p class="about-text">
+                    L'entretien se déroule dans un cadre totalement discret, par visioconférence sécurisée ou en personne selon votre préférence. La confidentialité de votre démarche est garantie à chaque étape.
+                </p>
+                <p class="about-text">
+                    Cette sélection rigoureuse garantit la cohérence du groupe et la pertinence des échanges. Elle préserve également l'exclusivité et la qualité du programme.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="apropos" class="section-alt">
+        <div class="container">
+            <h2 class="section-title">À Propos</h2>
+            <div class="about-content">
+                <p class="about-text">
+                    INNER COMMAND est né de l'expérience directe du commandement opérationnel et de la prise de décision sous contrainte extrême. La méthode ICER a été développée et testée dans des environnements où l'erreur n'est pas une option et où la pression est constante.
+                </p>
+                <p class="about-text">
+                    Conçu par un expert en leadership et performance mentale, formé aux sciences cognitives et à la pédagogie opérationnelle, ce programme synthétise des années d'expérience terrain et d'accompagnement de profils à haute responsabilité.
+                </p>
+                <p class="about-text">
+                    INNER COMMAND n'est pas un coaching générique. C'est une transmission pragmatique d'outils éprouvés, destinée à ceux qui portent le poids de décisions majeures et qui cherchent une maîtrise durable de leur mental et de leur leadership.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Inner Command</div>
+            <ul class="footer-links">
+                <li><a href="#mentions">Mentions légales</a></li>
+                <li><a href="#confidentialite">Confidentialité</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-bottom">
+            © 2026 INNER COMMAND. Tous droits réservés. Programme exclusif de maîtrise mentale et leadership.
+        </div>
+    </footer>
+
+    <script>
+        // Navigation scroll effect
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Fade in on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Form submission
+        document.getElementById('applicationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+            
+            // In a real application, you would send this to a server
+            console.log('Application submitted:', data);
+            
+            // Show confirmation
+            alert('Votre candidature a été soumise avec succès. Vous recevrez une réponse sous 48 à 72 heures si votre profil est retenu.');
+            
+            // Reset form
+            this.reset();
+        });
+    </script>
+</body>
+</html>
